@@ -1,0 +1,3045 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رحلة ثقافية عربية - لعبة تفاعلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5efdf;
+      --panel: #fffdf7;
+      --ink: #153139;
+      --title-ink: #18403a;
+      --question-ink: #12464f;
+      --muted: #4c676f;
+      --line: #ddc9a9;
+      --brand: #176e62;
+      --brand2: #bf6f2f;
+      --hero1: #15574f;
+      --hero2: #214d75;
+      --ok: #1d7f50;
+      --bad: #a43c30;
+      --shadow: 0 14px 28px rgba(21, 49, 57, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 0, rgba(23,110,98,.16), transparent 35%),
+        radial-gradient(circle at 90% 10%, rgba(191,111,47,.16), transparent 30%),
+        var(--bg);
+      min-height: 100vh;
+      transition: background .8s ease, color .8s ease;
+    }
+    .app {
+      max-width: 1050px;
+      margin: 24px auto;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: background .8s ease, border-color .8s ease, box-shadow .8s ease;
+    }
+    .hero {
+      padding: 22px;
+      background: linear-gradient(135deg, var(--hero1), var(--hero2));
+      color: #eff9f6;
+      transition: background .8s ease;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 3vw, 2.7rem);
+    }
+    .hero-title-link {
+      font-family: "Amiri", serif;
+      color: #eff9f6;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .hero-subtitle-inline {
+      font-family: "Cairo", sans-serif;
+      font-size: .58em;
+      font-weight: 700;
+      margin-inline-start: 8px;
+      opacity: .95;
+    }
+    .hero-title-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .hero p {
+      margin: 8px 0 0;
+      color: #d9ece8;
+      line-height: 1.7;
+    }
+    .hero-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: #ffffff;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .quick-icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .quick-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.45);
+      background: rgba(255,255,255,.16);
+      color: #f4fffd;
+      text-decoration: none;
+      font-size: .86rem;
+      font-weight: 800;
+      transition: transform .12s ease, background .12s ease;
+    }
+    .quick-icon:hover {
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.24);
+    }
+    .quick-icon .icon {
+      font-size: .95rem;
+      line-height: 1;
+    }
+    .layout {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 14px;
+    }
+    .category-ticker {
+      margin: 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: linear-gradient(90deg, #fff8e7, #eef7ff);
+      overflow: hidden;
+      padding: 9px 0;
+      min-height: 44px;
+    }
+    .category-ticker.top {
+      margin-top: 10px;
+      margin-bottom: 8px;
+    }
+    .category-ticker.bottom {
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+    .ticker-track {
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      width: max-content;
+      min-width: 200%;
+      animation: tickerMove 36s linear infinite;
+      will-change: transform;
+    }
+    .ticker-item {
+      display: inline-block;
+      font-size: .9rem;
+      font-weight: 800;
+      color: #153b5c;
+      margin-inline: 26px;
+      animation: tickerColor 8s ease-in-out infinite alternate;
+    }
+    @keyframes tickerMove {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0%); }
+    }
+    @keyframes tickerColor {
+      0% { color: #1f4d66; }
+      25% { color: #7a3f12; }
+      50% { color: #1f6a3f; }
+      75% { color: #244a92; }
+      100% { color: #6b2f8b; }
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      transition: border-color .8s ease, background .8s ease;
+    }
+    .title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--title-ink);
+    }
+    .category-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #edf7f3;
+      border: 1px solid #bedfd1;
+      color: #0f5a4b;
+      font-size: .86rem;
+      font-weight: 800;
+    }
+    .story {
+      margin-top: 10px;
+      line-height: 1.9;
+      font-size: 1.03rem;
+      color: var(--question-ink);
+      transition: color .8s ease;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      max-height: 135px;
+      overflow-y: auto;
+      padding-inline-end: 4px;
+    }
+    .question-card {
+      margin-top: 10px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+    .question-card:hover .question-face {
+      box-shadow: 0 8px 20px rgba(21, 49, 57, 0.1);
+    }
+    .question-card-inner {
+      position: relative;
+      min-height: 210px;
+      transition: transform .55s ease;
+      transform-style: preserve-3d;
+    }
+    .question-card.flipped .question-card-inner {
+      transform: rotateY(180deg);
+    }
+    .question-face {
+      position: absolute;
+      inset: 0;
+      background: #fffdfa;
+      border: 1px solid #e8dbc3;
+      border-radius: 14px;
+      padding: 12px;
+      backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .question-back {
+      transform: rotateY(180deg);
+      background: #eef6ff;
+      border-color: #c9ddf0;
+    }
+    #stageStoryEn {
+      font-size: .95rem;
+      line-height: 1.65;
+    }
+    .question-label {
+      margin: 0 0 6px;
+      font-size: .86rem;
+      color: #476269;
+      font-weight: 800;
+    }
+    .category-list {
+      font-size: .88rem;
+      line-height: 1.8;
+      color: #305157;
+      display: grid;
+      gap: 6px;
+    }
+    .category-link {
+      font-family: inherit;
+      font-size: .84rem;
+      font-weight: 800;
+      text-align: right;
+      border-radius: 10px;
+      border: 1px solid #c7d9e0;
+      background: #f8fcff;
+      color: #204d5f;
+      padding: 7px 9px;
+      cursor: pointer;
+    }
+    .category-link:hover {
+      background: #edf7fc;
+    }
+    .choices {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+    .choice {
+      border: 1px solid #e4d7c2;
+      background: #fffdfa;
+      border-radius: 12px;
+      padding: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: right;
+      font-weight: 700;
+      color: #213f43;
+    }
+    .choice:hover { background: #f5f0e5; }
+    .controls {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button {
+      font-family: inherit;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 9px 12px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background .5s ease, color .5s ease, border-color .5s ease;
+    }
+    .primary {
+      background: #e7f4f1;
+      color: #114b40;
+      border-color: #b4d8d1;
+    }
+    .secondary {
+      background: #fcf0e3;
+      color: #7f4a21;
+      border-color: #ebca9f;
+    }
+    .feedback {
+      margin-top: 10px;
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: none;
+      font-weight: 700;
+    }
+    .feedback.ok {
+      display: block;
+      background: #e8f7ef;
+      color: var(--ok);
+      border: 1px solid #b7e2c8;
+    }
+    .feedback.bad {
+      display: block;
+      background: #fdecea;
+      color: var(--bad);
+      border: 1px solid #f2beb8;
+    }
+    .side .stat {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      background: #fffdf8;
+      margin-bottom: 10px;
+    }
+    .label {
+      font-size: .82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .value {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+    .bar {
+      margin-top: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #ece1cc;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--brand), var(--brand2));
+      transition: width .2s ease;
+    }
+    .badge {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      background: #eef6ff;
+      border: 1px solid #c7dff4;
+      color: #1e486f;
+      font-weight: 700;
+      line-height: 1.6;
+      min-height: 72px;
+    }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .page-footer {
+      margin: 0 18px 18px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(180deg, #ecf6ff, #e2f0ff);
+    }
+    .page-footer .quick-icon {
+      border-color: #b9d2ea;
+      background: #ffffff;
+      color: #163f64;
+    }
+    .page-footer .quick-icon:hover {
+      background: #f1f8ff;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <h1><a class="hero-title-link" href="./arabic-cultural-journey-game.html">رحلة ثقافية عربية <span class="hero-subtitle-inline">(Middlebury Arabic School)</span></a></h1>
+      <p>لعبة تفاعلية للمتعلمين: اقرأ الموقف، اختر الإجابة الأنسب ثقافيًا، واجمع النقاط حتى تحصل على شارة "صديق الثقافة".</p>
+    </header>
+    <section class="category-ticker top" aria-label="معلومات تصنيفات المحطات أعلى الصفحة">
+      <div id="tickerTrackTop" class="ticker-track"></div>
+    </section>
+
+    <section class="layout">
+      <main class="card">
+        <h2 id="stageTitle" class="title"></h2>
+        <div id="stageCategory" class="category-pill"></div>
+        <div id="questionCard" class="question-card">
+          <div class="question-card-inner">
+            <div class="question-face question-front">
+              <p class="question-label">السؤال بالعربية</p>
+              <p id="stageStory" class="story"></p>
+            </div>
+            <div class="question-face question-back">
+              <p class="question-label">English Translation</p>
+              <p id="stageStoryEn" class="story"></p>
+            </div>
+          </div>
+        </div>
+        <div id="choices" class="choices"></div>
+        <div id="feedback" class="feedback"></div>
+        <div class="controls">
+          <button id="nextBtn" class="primary">المحطة التالية</button>
+          <button id="restartBtn" class="secondary">إعادة اللعبة</button>
+        </div>
+      </main>
+
+      <aside class="side">
+        <div class="stat">
+          <div class="label">المحطة الحالية</div>
+          <div id="stepValue" class="value">1 / 5</div>
+          <div class="bar"><div id="progressFill" class="fill"></div></div>
+        </div>
+        <div class="stat">
+          <div class="label">النقاط</div>
+          <div id="scoreValue" class="value">0</div>
+        </div>
+        <div class="stat">
+          <div class="label">الإجابات الصحيحة</div>
+          <div id="correctValue" class="value">0</div>
+        </div>
+        <div class="stat">
+          <div class="label">تصنيف المحطة</div>
+          <div id="categoryValue" class="value">-</div>
+        </div>
+        <div class="stat">
+          <div class="label">تصنيفات المحطات</div>
+          <div id="categoriesValue" class="category-list"></div>
+        </div>
+        <div id="badgeBox" class="badge">ابدأ اللعب لتحصل على شارة ثقافية.</div>
+      </aside>
+    </section>
+    <section class="category-ticker bottom" aria-label="معلومات تصنيفات المحطات أسفل الصفحة">
+      <div id="tickerTrackBottom" class="ticker-track"></div>
+    </section>
+    <footer class="page-footer" aria-label="روابط سريعة">
+      <nav class="quick-icons">
+        <a class="quick-icon" href="https://www.udemy.com/user/mohamed-ansary-4/" target="_blank" rel="noopener noreferrer"><span class="icon">👤</span><span>Mohamed Ansary</span></a>
+        <a class="quick-icon" href="https://www.youtube.com/@arabicasaforeignlanguage6154" target="_blank" rel="noopener noreferrer"><span class="icon">🎓</span><span>AFL</span></a>
+        <a class="quick-icon" href="https://www.facebook.com/mohamedansary1972" target="_blank" rel="noopener noreferrer"><span class="icon">📘</span><span>Facebook Page</span></a>
+        <a class="quick-icon" href="https://www.youtube.com/@MohamedAnsary" target="_blank" rel="noopener noreferrer"><span class="icon">▶</span><span>YouTube Channel</span></a>
+        <a class="quick-icon" href="https://mohamedansary.myteachify.com/courses/researchpapers" target="_blank" rel="noopener noreferrer"><span class="icon">📚</span><span>Resources</span></a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    const stages = [
+      {
+        title: "المحطة 1: زيارة بيت عربي",
+        story: "أنت مدعو إلى بيت صديق عربي في ديربورن. عند الدخول، يقدّم لك المضيف قهوة عربية. ما التصرف الأنسب ثقافيًا؟",
+        choices: [
+          "أرفض فورًا لأنني لست عطشانًا.",
+          "أقبل القهوة بابتسامة وأشكر المضيف.",
+          "أطلب مشروبًا آخر بصوت عالٍ."
+        ],
+        correct: 1,
+        explain: "قبول الضيافة مع الشكر يعكس الاحترام في كثير من البيئات العربية."
+      },
+      {
+        title: "المحطة 2: إفطار رمضان في المركز الإسلامي",
+        story: "وصلت إلى الإفطار الجماعي قبل الأذان بدقائق. الجميع ينتظر. ماذا تفعل؟",
+        choices: [
+          "أبدأ الأكل قبل الجميع.",
+          "أنتظر مع الحضور حتى وقت الإفطار.",
+          "أغادر المكان مباشرة."
+        ],
+        correct: 1,
+        explain: "الانتظار حتى وقت الإفطار سلوك مناسب ويحترم شعور الجماعة."
+      },
+      {
+        title: "المحطة 3: حديث في سوق عربي",
+        story: "أنت تشتري بهارات من متجر عربي في شيكاغو. تريد السؤال عن السعر بطريقة مهذبة.",
+        choices: [
+          "كم السعر لو سمحت؟",
+          "أعطني هذا بسرعة.",
+          "هذا غالٍ جدًا ولن أشتري."
+        ],
+        correct: 0,
+        explain: "استخدام عبارات الأدب مثل لو سمحت يساعد في تواصل أفضل."
+      },
+      {
+        title: "المحطة 4: فعالية شعرية",
+        story: "في أمسية شعرية عربية، ألقى شاعر نصًا عن الحنين. كيف تُظهر تفاعلًا مناسبًا؟",
+        choices: [
+          "أقاطع الشاعر لتصحيح النحو.",
+          "أستمع ثم أعلّق باحترام على الفكرة.",
+          "أتجاهل الحدث وأتحدث في الهاتف."
+        ],
+        correct: 1,
+        explain: "الاستماع الجيد ثم التعليق باحترام يعكس فهمًا للسياق الثقافي."
+      },
+      {
+        title: "المحطة 5: نقاش إعلامي",
+        story: "في صف العربية، طُرح موضوع صورة العرب في الإعلام. ما أفضل مشاركة لغوية ثقافية؟",
+        choices: [
+          "أقول: لا أريد الحديث.",
+          "أقدّم مثالًا ثم أقترح تفسيرًا أو تصحيحًا.",
+          "أكرّر رأي شخص آخر فقط."
+        ],
+        correct: 1,
+        explain: "التحليل مع مثال واضح يطوّر التفكير النقدي باللغة العربية."
+      },
+      {
+        title: "المحطة 6: عادات الطعام العائلي",
+        story: "دُعيت إلى عشاء عائلي عربي في هيوستن. وُضعت أطباق مشتركة على الطاولة. ما السلوك الأنسب؟",
+        choices: [
+          "أنتقد الطعام مباشرة.",
+          "أتناول بهدوء وأشكر صاحب الدعوة.",
+          "أغادر قبل انتهاء اللقاء دون تحية."
+        ],
+        correct: 1,
+        explain: "الشكر وإظهار التقدير سلوك مهم في المواقف العائلية."
+      },
+      {
+        title: "المحطة 7: مهرجان ثقافي عربي",
+        story: "في مهرجان ثقافي، رأيت جناحًا للحرف اليدوية العربية. كيف تتفاعل لغويًا بطريقة مناسبة؟",
+        choices: [
+          "أسأل عن معنى الحرفة وتاريخها باحترام.",
+          "ألتقط الأشياء من دون إذن.",
+          "أتجاهل الجناح تمامًا."
+        ],
+        correct: 0,
+        explain: "الأسئلة المهذبة تفتح حوارًا ثقافيًا غنيًا."
+      },
+      {
+        title: "المحطة 8: التنوع اللهجي",
+        story: "في لقاء طلابي، سمعت لهجات عربية مختلفة. ما أفضل رد يعكس فهمًا ثقافيًا؟",
+        choices: [
+          "أقول إن لهجة واحدة فقط صحيحة.",
+          "أعترف بالتنوع وأسأل عن كلمات مشتركة.",
+          "أتوقف عن التحدث بالعربية."
+        ],
+        correct: 1,
+        explain: "الاعتراف بالتنوع اللهجي يعزز التواصل والاحترام."
+      },
+      {
+        title: "المحطة 9: زيارة معرض الخط العربي",
+        story: "أثناء زيارة معرض خط عربي، طلب منك المرشد تعليقًا قصيرًا. ماذا تقول؟",
+        choices: [
+          "أذكر أن الحروف جميلة وتعبر عن هوية فنية.",
+          "أقول إن الخط غير مهم في الثقافة.",
+          "أرفض النظر إلى الأعمال."
+        ],
+        correct: 0,
+        explain: "الربط بين الجمال والهوية يعكس فهمًا أعمق للموضوع."
+      },
+      {
+        title: "المحطة 10: حوار بين الأديان والثقافات",
+        story: "شاركت في جلسة حوار تجمع طلابًا من خلفيات مختلفة. ما المشاركة الأنسب؟",
+        choices: [
+          "أقاطع المتحدثين المختلفين معي.",
+          "أستمع ثم أشارك رأيي بلغة محترمة وواضحة.",
+          "أرفض أي سؤال."
+        ],
+        correct: 1,
+        explain: "الحوار الهادئ والمحترم أساس التواصل الثقافي الفعّال."
+      },
+      {
+        title: "المحطة 11: تهنئة في مناسبة دينية",
+        story: "زميلك يحتفل بعيد الفطر بعد رمضان. ما العبارة الأنسب لإظهار الاحترام؟",
+        choices: [
+          "كل عام وأنت بخير، عيدك مبارك.",
+          "لا أعلّق لأن المناسبة لا تعنيني.",
+          "أتحدث بسخرية عن الاحتفال."
+        ],
+        correct: 0,
+        explain: "التهنئة اللطيفة تعزز العلاقات الإنسانية والثقافية."
+      },
+      {
+        title: "المحطة 12: زيارة مسجد كضيف",
+        story: "ذهبت مع صفك لزيارة مسجد للتعرّف على العمارة الإسلامية. ما التصرف الأنسب؟",
+        choices: [
+          "الدخول من دون سؤال أو التزام بالإرشادات.",
+          "اتباع تعليمات المكان واحترام أجواء الزيارة.",
+          "التجول بصوت مرتفع أثناء الشرح."
+        ],
+        correct: 1,
+        explain: "احترام قواعد المكان جزء أساسي من الوعي الثقافي."
+      },
+      {
+        title: "المحطة 13: ردّ الدعوة",
+        story: "دعاك صديق عربي إلى لقاء عائلي، لكنك مشغول في ذلك اليوم. ما أفضل رد؟",
+        choices: [
+          "أتجاهل الرسالة تمامًا.",
+          "أعتذر بلطف وأقترح موعدًا آخر إن أمكن.",
+          "أردّ بكلمة قصيرة وجافة."
+        ],
+        correct: 1,
+        explain: "الاعتذار المهذب مع بديل مناسب يدل على احترام العلاقة."
+      },
+      {
+        title: "المحطة 14: تعلّم مثل عربي",
+        story: "في الصف، شرح المعلم مثلًا عربيًا عن الصبر. كيف تتفاعل بشكل مفيد؟",
+        choices: [
+          "أسخر من المثل لأنه قديم.",
+          "أطلب مثالًا حديثًا يوضح معنى المثل.",
+          "أرفض المشاركة في النقاش."
+        ],
+        correct: 1,
+        explain: "طلب التوضيح بأمثلة معاصرة يساعد على فهم أعمق للثقافة واللغة."
+      },
+      {
+        title: "المحطة 15: عمل جماعي متعدد الثقافات",
+        story: "تعمل ضمن فريق يضم طلابًا عربًا وغير عرب في مشروع جامعي. ما السلوك الأنسب؟",
+        choices: [
+          "أفرض أسلوبي من دون الاستماع للآخرين.",
+          "أوزّع الأدوار بعد نقاش يحترم آراء الجميع.",
+          "أنسحب من الفريق عند أول اختلاف."
+        ],
+        correct: 1,
+        explain: "التعاون القائم على الاحترام يصنع بيئة تعلم ناجحة للجميع."
+      },
+      {
+        title: "المحطة 16: تحية الجيران",
+        story: "أنت في موقف حول تحية الجيران ضمن نشاط طلابي في ديربورن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 17: زيارة مكتبة عربية",
+        story: "أنت في موقف حول زيارة مكتبة عربية ضمن نشاط طلابي في شيكاغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 18: تذوق أطباق شعبية",
+        story: "أنت في موقف حول تذوق أطباق شعبية ضمن نشاط طلابي في هيوستن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 19: حوار دراسي",
+        story: "أنت في موقف حول حوار دراسي ضمن نشاط طلابي في نيويورك. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 20: آداب المجلس",
+        story: "أنت في موقف حول آداب المجلس ضمن نشاط طلابي في لوس أنجلوس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 21: التعامل مع كبار السن",
+        story: "أنت في موقف حول التعامل مع كبار السن ضمن نشاط طلابي في فيلادلفيا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 22: نشاط تطوعي",
+        story: "أنت في موقف حول نشاط تطوعي ضمن نشاط طلابي في سان دييغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 23: زيارة متحف",
+        story: "أنت في موقف حول زيارة متحف ضمن نشاط طلابي في دالاس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 24: تبادل الهدايا",
+        story: "أنت في موقف حول تبادل الهدايا ضمن نشاط طلابي في أتلانتا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 25: مناقشة كتاب",
+        story: "أنت في موقف حول مناقشة كتاب ضمن نشاط طلابي في فينيكس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 26: الاستعداد لمناسبة",
+        story: "أنت في موقف حول الاستعداد لمناسبة ضمن نشاط طلابي في ديربورن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 27: سوق الحي",
+        story: "أنت في موقف حول سوق الحي ضمن نشاط طلابي في شيكاغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 28: جلسة قهوة",
+        story: "أنت في موقف حول جلسة قهوة ضمن نشاط طلابي في هيوستن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 29: أمسية موسيقية",
+        story: "أنت في موقف حول أمسية موسيقية ضمن نشاط طلابي في نيويورك. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 30: تعاون جامعي",
+        story: "أنت في موقف حول تعاون جامعي ضمن نشاط طلابي في لوس أنجلوس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 31: تعلم مفردات جديدة",
+        story: "أنت في موقف حول تعلم مفردات جديدة ضمن نشاط طلابي في فيلادلفيا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 32: نقاش تاريخي",
+        story: "أنت في موقف حول نقاش تاريخي ضمن نشاط طلابي في سان دييغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 33: رحلة مدرسية",
+        story: "أنت في موقف حول رحلة مدرسية ضمن نشاط طلابي في دالاس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 34: مبادرة شبابية",
+        story: "أنت في موقف حول مبادرة شبابية ضمن نشاط طلابي في أتلانتا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 35: تنسيق فعالية",
+        story: "أنت في موقف حول تنسيق فعالية ضمن نشاط طلابي في فينيكس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 36: إدارة اختلاف",
+        story: "أنت في موقف حول إدارة اختلاف ضمن نشاط طلابي في ديربورن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 37: تقدير التنوع",
+        story: "أنت في موقف حول تقدير التنوع ضمن نشاط طلابي في شيكاغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 38: الكتابة بالعربية",
+        story: "أنت في موقف حول الكتابة بالعربية ضمن نشاط طلابي في هيوستن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 39: استخدام الأمثال",
+        story: "أنت في موقف حول استخدام الأمثال ضمن نشاط طلابي في نيويورك. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 40: تحية الجيران",
+        story: "أنت في موقف حول تحية الجيران ضمن نشاط طلابي في لوس أنجلوس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 41: زيارة مكتبة عربية",
+        story: "أنت في موقف حول زيارة مكتبة عربية ضمن نشاط طلابي في فيلادلفيا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 42: تذوق أطباق شعبية",
+        story: "أنت في موقف حول تذوق أطباق شعبية ضمن نشاط طلابي في سان دييغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 43: حوار دراسي",
+        story: "أنت في موقف حول حوار دراسي ضمن نشاط طلابي في دالاس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 44: آداب المجلس",
+        story: "أنت في موقف حول آداب المجلس ضمن نشاط طلابي في أتلانتا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 45: التعامل مع كبار السن",
+        story: "أنت في موقف حول التعامل مع كبار السن ضمن نشاط طلابي في فينيكس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 46: نشاط تطوعي",
+        story: "أنت في موقف حول نشاط تطوعي ضمن نشاط طلابي في ديربورن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 47: زيارة متحف",
+        story: "أنت في موقف حول زيارة متحف ضمن نشاط طلابي في شيكاغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 48: تبادل الهدايا",
+        story: "أنت في موقف حول تبادل الهدايا ضمن نشاط طلابي في هيوستن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 49: مناقشة كتاب",
+        story: "أنت في موقف حول مناقشة كتاب ضمن نشاط طلابي في نيويورك. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 50: الاستعداد لمناسبة",
+        story: "أنت في موقف حول الاستعداد لمناسبة ضمن نشاط طلابي في لوس أنجلوس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 51: سوق الحي",
+        story: "أنت في موقف حول سوق الحي ضمن نشاط طلابي في فيلادلفيا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 52: جلسة قهوة",
+        story: "أنت في موقف حول جلسة قهوة ضمن نشاط طلابي في سان دييغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 53: أمسية موسيقية",
+        story: "أنت في موقف حول أمسية موسيقية ضمن نشاط طلابي في دالاس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 54: تعاون جامعي",
+        story: "أنت في موقف حول تعاون جامعي ضمن نشاط طلابي في أتلانتا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 55: تعلم مفردات جديدة",
+        story: "أنت في موقف حول تعلم مفردات جديدة ضمن نشاط طلابي في فينيكس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 56: نقاش تاريخي",
+        story: "أنت في موقف حول نقاش تاريخي ضمن نشاط طلابي في ديربورن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 57: رحلة مدرسية",
+        story: "أنت في موقف حول رحلة مدرسية ضمن نشاط طلابي في شيكاغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 58: مبادرة شبابية",
+        story: "أنت في موقف حول مبادرة شبابية ضمن نشاط طلابي في هيوستن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 59: تنسيق فعالية",
+        story: "أنت في موقف حول تنسيق فعالية ضمن نشاط طلابي في نيويورك. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 60: إدارة اختلاف",
+        story: "أنت في موقف حول إدارة اختلاف ضمن نشاط طلابي في لوس أنجلوس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 61: تقدير التنوع",
+        story: "أنت في موقف حول تقدير التنوع ضمن نشاط طلابي في فيلادلفيا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 62: الكتابة بالعربية",
+        story: "أنت في موقف حول الكتابة بالعربية ضمن نشاط طلابي في سان دييغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 63: استخدام الأمثال",
+        story: "أنت في موقف حول استخدام الأمثال ضمن نشاط طلابي في دالاس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 64: تحية الجيران",
+        story: "أنت في موقف حول تحية الجيران ضمن نشاط طلابي في أتلانتا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 65: زيارة مكتبة عربية",
+        story: "أنت في موقف حول زيارة مكتبة عربية ضمن نشاط طلابي في فينيكس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 66: تذوق أطباق شعبية",
+        story: "أنت في موقف حول تذوق أطباق شعبية ضمن نشاط طلابي في ديربورن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 67: حوار دراسي",
+        story: "أنت في موقف حول حوار دراسي ضمن نشاط طلابي في شيكاغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 68: آداب المجلس",
+        story: "أنت في موقف حول آداب المجلس ضمن نشاط طلابي في هيوستن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 69: التعامل مع كبار السن",
+        story: "أنت في موقف حول التعامل مع كبار السن ضمن نشاط طلابي في نيويورك. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 70: نشاط تطوعي",
+        story: "أنت في موقف حول نشاط تطوعي ضمن نشاط طلابي في لوس أنجلوس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 71: زيارة متحف",
+        story: "أنت في موقف حول زيارة متحف ضمن نشاط طلابي في فيلادلفيا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 72: تبادل الهدايا",
+        story: "أنت في موقف حول تبادل الهدايا ضمن نشاط طلابي في سان دييغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 73: مناقشة كتاب",
+        story: "أنت في موقف حول مناقشة كتاب ضمن نشاط طلابي في دالاس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 74: الاستعداد لمناسبة",
+        story: "أنت في موقف حول الاستعداد لمناسبة ضمن نشاط طلابي في أتلانتا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 75: سوق الحي",
+        story: "أنت في موقف حول سوق الحي ضمن نشاط طلابي في فينيكس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 76: جلسة قهوة",
+        story: "أنت في موقف حول جلسة قهوة ضمن نشاط طلابي في ديربورن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 77: أمسية موسيقية",
+        story: "أنت في موقف حول أمسية موسيقية ضمن نشاط طلابي في شيكاغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 78: تعاون جامعي",
+        story: "أنت في موقف حول تعاون جامعي ضمن نشاط طلابي في هيوستن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 79: تعلم مفردات جديدة",
+        story: "أنت في موقف حول تعلم مفردات جديدة ضمن نشاط طلابي في نيويورك. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 80: نقاش تاريخي",
+        story: "أنت في موقف حول نقاش تاريخي ضمن نشاط طلابي في لوس أنجلوس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 81: رحلة مدرسية",
+        story: "أنت في موقف حول رحلة مدرسية ضمن نشاط طلابي في فيلادلفيا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 82: مبادرة شبابية",
+        story: "أنت في موقف حول مبادرة شبابية ضمن نشاط طلابي في سان دييغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 83: تنسيق فعالية",
+        story: "أنت في موقف حول تنسيق فعالية ضمن نشاط طلابي في دالاس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 84: إدارة اختلاف",
+        story: "أنت في موقف حول إدارة اختلاف ضمن نشاط طلابي في أتلانتا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 85: تقدير التنوع",
+        story: "أنت في موقف حول تقدير التنوع ضمن نشاط طلابي في فينيكس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 86: الكتابة بالعربية",
+        story: "أنت في موقف حول الكتابة بالعربية ضمن نشاط طلابي في ديربورن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 87: استخدام الأمثال",
+        story: "أنت في موقف حول استخدام الأمثال ضمن نشاط طلابي في شيكاغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 88: تحية الجيران",
+        story: "أنت في موقف حول تحية الجيران ضمن نشاط طلابي في هيوستن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 89: زيارة مكتبة عربية",
+        story: "أنت في موقف حول زيارة مكتبة عربية ضمن نشاط طلابي في نيويورك. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 90: تذوق أطباق شعبية",
+        story: "أنت في موقف حول تذوق أطباق شعبية ضمن نشاط طلابي في لوس أنجلوس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 91: حوار دراسي",
+        story: "أنت في موقف حول حوار دراسي ضمن نشاط طلابي في فيلادلفيا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 92: آداب المجلس",
+        story: "أنت في موقف حول آداب المجلس ضمن نشاط طلابي في سان دييغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 93: التعامل مع كبار السن",
+        story: "أنت في موقف حول التعامل مع كبار السن ضمن نشاط طلابي في دالاس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 94: نشاط تطوعي",
+        story: "أنت في موقف حول نشاط تطوعي ضمن نشاط طلابي في أتلانتا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 95: زيارة متحف",
+        story: "أنت في موقف حول زيارة متحف ضمن نشاط طلابي في فينيكس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 96: تبادل الهدايا",
+        story: "أنت في موقف حول تبادل الهدايا ضمن نشاط طلابي في ديربورن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 97: مناقشة كتاب",
+        story: "أنت في موقف حول مناقشة كتاب ضمن نشاط طلابي في شيكاغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 98: الاستعداد لمناسبة",
+        story: "أنت في موقف حول الاستعداد لمناسبة ضمن نشاط طلابي في هيوستن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 99: سوق الحي",
+        story: "أنت في موقف حول سوق الحي ضمن نشاط طلابي في نيويورك. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 100: جلسة قهوة",
+        story: "أنت في موقف حول جلسة قهوة ضمن نشاط طلابي في لوس أنجلوس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 101: أمسية موسيقية",
+        story: "أنت في موقف حول أمسية موسيقية ضمن نشاط طلابي في فيلادلفيا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 102: تعاون جامعي",
+        story: "أنت في موقف حول تعاون جامعي ضمن نشاط طلابي في سان دييغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 103: تعلم مفردات جديدة",
+        story: "أنت في موقف حول تعلم مفردات جديدة ضمن نشاط طلابي في دالاس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 104: نقاش تاريخي",
+        story: "أنت في موقف حول نقاش تاريخي ضمن نشاط طلابي في أتلانتا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 105: رحلة مدرسية",
+        story: "أنت في موقف حول رحلة مدرسية ضمن نشاط طلابي في فينيكس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 106: مبادرة شبابية",
+        story: "أنت في موقف حول مبادرة شبابية ضمن نشاط طلابي في ديربورن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 107: تنسيق فعالية",
+        story: "أنت في موقف حول تنسيق فعالية ضمن نشاط طلابي في شيكاغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 108: إدارة اختلاف",
+        story: "أنت في موقف حول إدارة اختلاف ضمن نشاط طلابي في هيوستن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 109: تقدير التنوع",
+        story: "أنت في موقف حول تقدير التنوع ضمن نشاط طلابي في نيويورك. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 110: الكتابة بالعربية",
+        story: "أنت في موقف حول الكتابة بالعربية ضمن نشاط طلابي في لوس أنجلوس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 111: استخدام الأمثال",
+        story: "أنت في موقف حول استخدام الأمثال ضمن نشاط طلابي في فيلادلفيا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 112: تحية الجيران",
+        story: "أنت في موقف حول تحية الجيران ضمن نشاط طلابي في سان دييغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 113: زيارة مكتبة عربية",
+        story: "أنت في موقف حول زيارة مكتبة عربية ضمن نشاط طلابي في دالاس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 114: تذوق أطباق شعبية",
+        story: "أنت في موقف حول تذوق أطباق شعبية ضمن نشاط طلابي في أتلانتا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 115: حوار دراسي",
+        story: "أنت في موقف حول حوار دراسي ضمن نشاط طلابي في فينيكس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 116: آداب المجلس",
+        story: "أنت في موقف حول آداب المجلس ضمن نشاط طلابي في ديربورن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 117: التعامل مع كبار السن",
+        story: "أنت في موقف حول التعامل مع كبار السن ضمن نشاط طلابي في شيكاغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 118: نشاط تطوعي",
+        story: "أنت في موقف حول نشاط تطوعي ضمن نشاط طلابي في هيوستن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 119: زيارة متحف",
+        story: "أنت في موقف حول زيارة متحف ضمن نشاط طلابي في نيويورك. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 120: تبادل الهدايا",
+        story: "أنت في موقف حول تبادل الهدايا ضمن نشاط طلابي في لوس أنجلوس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 121: مناقشة كتاب",
+        story: "أنت في موقف حول مناقشة كتاب ضمن نشاط طلابي في فيلادلفيا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 122: الاستعداد لمناسبة",
+        story: "أنت في موقف حول الاستعداد لمناسبة ضمن نشاط طلابي في سان دييغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 123: سوق الحي",
+        story: "أنت في موقف حول سوق الحي ضمن نشاط طلابي في دالاس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 124: جلسة قهوة",
+        story: "أنت في موقف حول جلسة قهوة ضمن نشاط طلابي في أتلانتا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 125: أمسية موسيقية",
+        story: "أنت في موقف حول أمسية موسيقية ضمن نشاط طلابي في فينيكس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 126: تعاون جامعي",
+        story: "أنت في موقف حول تعاون جامعي ضمن نشاط طلابي في ديربورن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 127: تعلم مفردات جديدة",
+        story: "أنت في موقف حول تعلم مفردات جديدة ضمن نشاط طلابي في شيكاغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 128: نقاش تاريخي",
+        story: "أنت في موقف حول نقاش تاريخي ضمن نشاط طلابي في هيوستن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 129: رحلة مدرسية",
+        story: "أنت في موقف حول رحلة مدرسية ضمن نشاط طلابي في نيويورك. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 130: مبادرة شبابية",
+        story: "أنت في موقف حول مبادرة شبابية ضمن نشاط طلابي في لوس أنجلوس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 131: تنسيق فعالية",
+        story: "أنت في موقف حول تنسيق فعالية ضمن نشاط طلابي في فيلادلفيا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 132: إدارة اختلاف",
+        story: "أنت في موقف حول إدارة اختلاف ضمن نشاط طلابي في سان دييغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 133: تقدير التنوع",
+        story: "أنت في موقف حول تقدير التنوع ضمن نشاط طلابي في دالاس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 134: الكتابة بالعربية",
+        story: "أنت في موقف حول الكتابة بالعربية ضمن نشاط طلابي في أتلانتا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 135: استخدام الأمثال",
+        story: "أنت في موقف حول استخدام الأمثال ضمن نشاط طلابي في فينيكس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 136: تحية الجيران",
+        story: "أنت في موقف حول تحية الجيران ضمن نشاط طلابي في ديربورن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 137: زيارة مكتبة عربية",
+        story: "أنت في موقف حول زيارة مكتبة عربية ضمن نشاط طلابي في شيكاغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 138: تذوق أطباق شعبية",
+        story: "أنت في موقف حول تذوق أطباق شعبية ضمن نشاط طلابي في هيوستن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 139: حوار دراسي",
+        story: "أنت في موقف حول حوار دراسي ضمن نشاط طلابي في نيويورك. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 140: آداب المجلس",
+        story: "أنت في موقف حول آداب المجلس ضمن نشاط طلابي في لوس أنجلوس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 141: التعامل مع كبار السن",
+        story: "أنت في موقف حول التعامل مع كبار السن ضمن نشاط طلابي في فيلادلفيا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 142: نشاط تطوعي",
+        story: "أنت في موقف حول نشاط تطوعي ضمن نشاط طلابي في سان دييغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 143: زيارة متحف",
+        story: "أنت في موقف حول زيارة متحف ضمن نشاط طلابي في دالاس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 144: تبادل الهدايا",
+        story: "أنت في موقف حول تبادل الهدايا ضمن نشاط طلابي في أتلانتا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 145: مناقشة كتاب",
+        story: "أنت في موقف حول مناقشة كتاب ضمن نشاط طلابي في فينيكس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 146: الاستعداد لمناسبة",
+        story: "أنت في موقف حول الاستعداد لمناسبة ضمن نشاط طلابي في ديربورن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 147: سوق الحي",
+        story: "أنت في موقف حول سوق الحي ضمن نشاط طلابي في شيكاغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 148: جلسة قهوة",
+        story: "أنت في موقف حول جلسة قهوة ضمن نشاط طلابي في هيوستن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 149: أمسية موسيقية",
+        story: "أنت في موقف حول أمسية موسيقية ضمن نشاط طلابي في نيويورك. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 150: تعاون جامعي",
+        story: "أنت في موقف حول تعاون جامعي ضمن نشاط طلابي في لوس أنجلوس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 151: تعلم مفردات جديدة",
+        story: "أنت في موقف حول تعلم مفردات جديدة ضمن نشاط طلابي في فيلادلفيا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 152: نقاش تاريخي",
+        story: "أنت في موقف حول نقاش تاريخي ضمن نشاط طلابي في سان دييغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 153: رحلة مدرسية",
+        story: "أنت في موقف حول رحلة مدرسية ضمن نشاط طلابي في دالاس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 154: مبادرة شبابية",
+        story: "أنت في موقف حول مبادرة شبابية ضمن نشاط طلابي في أتلانتا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 155: تنسيق فعالية",
+        story: "أنت في موقف حول تنسيق فعالية ضمن نشاط طلابي في فينيكس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 156: إدارة اختلاف",
+        story: "أنت في موقف حول إدارة اختلاف ضمن نشاط طلابي في ديربورن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 157: تقدير التنوع",
+        story: "أنت في موقف حول تقدير التنوع ضمن نشاط طلابي في شيكاغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 158: الكتابة بالعربية",
+        story: "أنت في موقف حول الكتابة بالعربية ضمن نشاط طلابي في هيوستن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 159: استخدام الأمثال",
+        story: "أنت في موقف حول استخدام الأمثال ضمن نشاط طلابي في نيويورك. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 160: تحية الجيران",
+        story: "أنت في موقف حول تحية الجيران ضمن نشاط طلابي في لوس أنجلوس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 161: زيارة مكتبة عربية",
+        story: "أنت في موقف حول زيارة مكتبة عربية ضمن نشاط طلابي في فيلادلفيا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 162: تذوق أطباق شعبية",
+        story: "أنت في موقف حول تذوق أطباق شعبية ضمن نشاط طلابي في سان دييغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 163: حوار دراسي",
+        story: "أنت في موقف حول حوار دراسي ضمن نشاط طلابي في دالاس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 164: آداب المجلس",
+        story: "أنت في موقف حول آداب المجلس ضمن نشاط طلابي في أتلانتا. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 165: التعامل مع كبار السن",
+        story: "أنت في موقف حول التعامل مع كبار السن ضمن نشاط طلابي في فينيكس. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 166: نشاط تطوعي",
+        story: "أنت في موقف حول نشاط تطوعي ضمن نشاط طلابي في ديربورن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 167: زيارة متحف",
+        story: "أنت في موقف حول زيارة متحف ضمن نشاط طلابي في شيكاغو. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 168: تبادل الهدايا",
+        story: "أنت في موقف حول تبادل الهدايا ضمن نشاط طلابي في هيوستن. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أتصرّف بسرعة من دون مراعاة السياق.",
+          "أستخدم عبارات محترمة وأستمع قبل الرد.",
+          "أتجاهل الجميع وأغيّر الموضوع فجأة."
+        ],
+        correct: 1,
+        explain: "اللغة المهذبة مع حسن الاستماع تعزز الثقة والتواصل الثقافي."
+      },
+      {
+        title: "المحطة 169: مناقشة كتاب",
+        story: "أنت في موقف حول مناقشة كتاب ضمن نشاط طلابي في نيويورك. ما الاختيار الأنسب ثقافيًا ولغويًا؟",
+        choices: [
+          "أبادر بالتحية اللطيفة وأحترم دور الآخرين.",
+          "أرفع صوتي لفرض رأيي مباشرة.",
+          "أنسحب من الحوار من دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة واحترام الأدوار يساعدان على تواصل إيجابي في البيئات العربية."
+      },
+      {
+        title: "المحطة 170: جلسة ضيافة 1",
+        story: "أنت مدعو إلى بيت عربي في دالاس لتناول عشاء عائلي. ما السلوك الأنسب ثقافيًا؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 171: جلسة ضيافة 2",
+        story: "أنت مدعو إلى بيت عربي في دالاس لتناول عشاء عائلي. ما السلوك الأنسب ثقافيًا؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 172: جلسة ضيافة 3",
+        story: "أنت مدعو إلى بيت عربي في دالاس لتناول عشاء عائلي. ما السلوك الأنسب ثقافيًا؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 173: جلسة ضيافة 4",
+        story: "أنت مدعو إلى بيت عربي في دالاس لتناول عشاء عائلي. ما السلوك الأنسب ثقافيًا؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 174: جلسة ضيافة 5",
+        story: "أنت مدعو إلى بيت عربي في دالاس لتناول عشاء عائلي. ما السلوك الأنسب ثقافيًا؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 175: مناسبة دينية 1",
+        story: "في فعالية عن رمضان داخل الحرم الجامعي، طُلب منك مشاركة محترمة. ما الاختيار الأنسب؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 176: مناسبة دينية 2",
+        story: "في فعالية عن رمضان داخل الحرم الجامعي، طُلب منك مشاركة محترمة. ما الاختيار الأنسب؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 177: مناسبة دينية 3",
+        story: "في فعالية عن رمضان داخل الحرم الجامعي، طُلب منك مشاركة محترمة. ما الاختيار الأنسب؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 178: مناسبة دينية 4",
+        story: "في فعالية عن رمضان داخل الحرم الجامعي، طُلب منك مشاركة محترمة. ما الاختيار الأنسب؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 179: مناسبة دينية 5",
+        story: "في فعالية عن رمضان داخل الحرم الجامعي، طُلب منك مشاركة محترمة. ما الاختيار الأنسب؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 180: تواصل يومي 1",
+        story: "في سوق عربي محلي، تريد السؤال عن السعر بطريقة لبقة. ما الرد الأنسب ثقافيًا؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 181: تواصل يومي 2",
+        story: "في سوق عربي محلي، تريد السؤال عن السعر بطريقة لبقة. ما الرد الأنسب ثقافيًا؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 182: تواصل يومي 3",
+        story: "في سوق عربي محلي، تريد السؤال عن السعر بطريقة لبقة. ما الرد الأنسب ثقافيًا؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 183: تواصل يومي 4",
+        story: "في سوق عربي محلي، تريد السؤال عن السعر بطريقة لبقة. ما الرد الأنسب ثقافيًا؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 184: تواصل يومي 5",
+        story: "في سوق عربي محلي، تريد السؤال عن السعر بطريقة لبقة. ما الرد الأنسب ثقافيًا؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 185: نشاط فني 1",
+        story: "خلال أمسية شعر وموسيقى عربية، كيف تُظهر تفاعلًا راقيًا مع العمل الفني؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 186: حوار نقدي 1",
+        story: "في نقاش إعلامي داخل الصف، كيف تشارك رأيك باحترام ووضوح؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 187: حوار نقدي 2",
+        story: "في نقاش إعلامي داخل الصف، كيف تشارك رأيك باحترام ووضوح؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 188: حوار نقدي 3",
+        story: "في نقاش إعلامي داخل الصف، كيف تشارك رأيك باحترام ووضوح؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 189: حوار نقدي 4",
+        story: "في نقاش إعلامي داخل الصف، كيف تشارك رأيك باحترام ووضوح؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 190: ثقافة عامة 1",
+        story: "في لقاء تعارفي ثقافي، ما السلوك الأنسب لإظهار الاحترام والتعلّم؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 191: ثقافة عامة 2",
+        story: "في لقاء تعارفي ثقافي، ما السلوك الأنسب لإظهار الاحترام والتعلّم؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 192: ثقافة عامة 3",
+        story: "في لقاء تعارفي ثقافي، ما السلوك الأنسب لإظهار الاحترام والتعلّم؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 193: ثقافة عامة 4",
+        story: "في لقاء تعارفي ثقافي، ما السلوك الأنسب لإظهار الاحترام والتعلّم؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 194: ثقافة عامة 5",
+        story: "في لقاء تعارفي ثقافي، ما السلوك الأنسب لإظهار الاحترام والتعلّم؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 195: لهجات ولغة 1",
+        story: "سمعت لهجات عربية متعددة في النادي اللغوي. كيف تتعامل لغويًا بشكل إيجابي؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 196: لهجات ولغة 2",
+        story: "سمعت لهجات عربية متعددة في النادي اللغوي. كيف تتعامل لغويًا بشكل إيجابي؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 197: لهجات ولغة 3",
+        story: "سمعت لهجات عربية متعددة في النادي اللغوي. كيف تتعامل لغويًا بشكل إيجابي؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 198: لهجات ولغة 4",
+        story: "سمعت لهجات عربية متعددة في النادي اللغوي. كيف تتعامل لغويًا بشكل إيجابي؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 199: لهجات ولغة 5",
+        story: "سمعت لهجات عربية متعددة في النادي اللغوي. كيف تتعامل لغويًا بشكل إيجابي؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      },
+      {
+        title: "المحطة 200: مبادرة مجتمعية 1",
+        story: "تعمل في نشاط تطوعي مع فريق طلابي متنوع. ما السلوك الأنسب لنجاح التعاون؟",
+        choices: [
+          "أختار أسلوبًا مهذبًا وأحترم دور الجميع.",
+          "أقاطع الآخرين وأتجاهل السياق.",
+          "أنسحب من الموقف دون توضيح."
+        ],
+        correct: 0,
+        explain: "اللباقة والاحترام يعكسان كفاءة ثقافية وتواصلًا أفضل."
+      }
+    ];
+
+    const stageTitle = document.getElementById("stageTitle");
+    const stageCategory = document.getElementById("stageCategory");
+    const stageStory = document.getElementById("stageStory");
+    const stageStoryEn = document.getElementById("stageStoryEn");
+    const questionCard = document.getElementById("questionCard");
+    const choicesBox = document.getElementById("choices");
+    const feedback = document.getElementById("feedback");
+    const stepValue = document.getElementById("stepValue");
+    const scoreValue = document.getElementById("scoreValue");
+    const correctValue = document.getElementById("correctValue");
+    const categoryValue = document.getElementById("categoryValue");
+    const categoriesValue = document.getElementById("categoriesValue");
+    const tickerTrackTop = document.getElementById("tickerTrackTop");
+    const tickerTrackBottom = document.getElementById("tickerTrackBottom");
+    const progressFill = document.getElementById("progressFill");
+    const badgeBox = document.getElementById("badgeBox");
+    const nextBtn = document.getElementById("nextBtn");
+    const restartBtn = document.getElementById("restartBtn");
+
+    const state = {
+      index: 0,
+      score: 0,
+      correct: 0,
+      locked: false
+    };
+
+    const colorThemes = [
+      {
+        "--bg": "#f5efdf",
+        "--panel": "#fffdf7",
+        "--ink": "#153139",
+        "--title-ink": "#18403a",
+        "--question-ink": "#12464f",
+        "--muted": "#4c676f",
+        "--line": "#ddc9a9",
+        "--brand": "#176e62",
+        "--brand2": "#bf6f2f",
+        "--hero1": "#15574f",
+        "--hero2": "#214d75"
+      },
+      {
+        "--bg": "#eef6ff",
+        "--panel": "#ffffff",
+        "--ink": "#122a44",
+        "--title-ink": "#163a5e",
+        "--question-ink": "#12406c",
+        "--muted": "#44617f",
+        "--line": "#bfd5ec",
+        "--brand": "#1f6fb2",
+        "--brand2": "#29a57a",
+        "--hero1": "#1b5d96",
+        "--hero2": "#2a8f7f"
+      },
+      {
+        "--bg": "#fff2e8",
+        "--panel": "#fffdfb",
+        "--ink": "#4a2f1a",
+        "--title-ink": "#5a371c",
+        "--question-ink": "#6e3c1a",
+        "--muted": "#7a5a43",
+        "--line": "#e5c4a7",
+        "--brand": "#b45f28",
+        "--brand2": "#cc8a2f",
+        "--hero1": "#9f4b24",
+        "--hero2": "#c77f2a"
+      },
+      {
+        "--bg": "#edf8f1",
+        "--panel": "#fdfefb",
+        "--ink": "#123a2e",
+        "--title-ink": "#18513f",
+        "--question-ink": "#146247",
+        "--muted": "#3f6c61",
+        "--line": "#bfe2d3",
+        "--brand": "#1d7f50",
+        "--brand2": "#2e9f84",
+        "--hero1": "#176b4a",
+        "--hero2": "#2d8a69"
+      },
+      {
+        "--bg": "#f6efff",
+        "--panel": "#fffafe",
+        "--ink": "#2f1d4f",
+        "--title-ink": "#432368",
+        "--question-ink": "#5a2d88",
+        "--muted": "#5e4d82",
+        "--line": "#d5c7ea",
+        "--brand": "#6f47a8",
+        "--brand2": "#3a7ac8",
+        "--hero1": "#5f3994",
+        "--hero2": "#3f66ac"
+      }
+    ];
+    let themeIndex = 0;
+
+    function applyTheme(index) {
+      const theme = colorThemes[index % colorThemes.length];
+      const rootStyle = document.documentElement.style;
+      Object.entries(theme).forEach(([name, value]) => {
+        rootStyle.setProperty(name, value);
+      });
+    }
+
+    function classifyStage(stage) {
+      const text = `${stage.title} ${stage.story}`;
+      if (/رمضان|إفطار|عيد|مناسبة دينية|مسجد/.test(text)) return "مناسبات دينية";
+      if (/بيت|عشاء|قهوة|طعام|أطباق|دعوة|عائلي/.test(text)) return "ضيافة وعلاقات اجتماعية";
+      if (/سوق|السعر|متجر|تسوق/.test(text)) return "تسوق وتواصل يومي";
+      if (/شعر|موسيق|معرض|خط|حرفة|متحف|كتاب|مثل/.test(text)) return "فنون وأدب";
+      if (/لهجات|لهجة|لغة|مفردات|الكتابة/.test(text)) return "لغة ولهجات";
+      if (/حوار|نقاش|إعلام|أديان|اختلاف/.test(text)) return "حوار وتفكير نقدي";
+      if (/فريق|جماعي|تعاون|نشاط|فعالية|تطوعي|مبادرة/.test(text)) return "عمل جماعي ومجتمع";
+      if (/الجيران|كبار السن|تحية|مجلس/.test(text)) return "آداب وسلوك";
+      return "ثقافة عامة";
+    }
+
+    function stageNumber(stage) {
+      const match = stage.title.match(/المحطة\s+(\d+)/);
+      return match ? Number(match[1]) : null;
+    }
+
+    function translateStory(stage) {
+      const manual = {
+        1: "You are invited to an Arab friend's home in Dearborn. At the door, your host offers Arabic coffee. What is the most culturally appropriate action?",
+        2: "You arrived at a community Ramadan iftar a few minutes before the call to prayer. Everyone is waiting. What should you do?",
+        3: "You are buying spices from an Arab store in Chicago. You want to ask for the price politely.",
+        4: "At an Arabic poetry evening, a poet recites a text about longing. How do you show appropriate engagement?",
+        5: "In Arabic class, the topic is media representation of Arabs. What is the best cultural-linguistic contribution?",
+        6: "You are invited to an Arab family dinner in Houston with shared dishes. What behavior is most appropriate?",
+        7: "At an Arab cultural festival, you see a handicrafts booth. How should you engage respectfully?",
+        8: "At a student gathering, you hear different Arabic dialects. What response shows cultural awareness?",
+        9: "During a visit to an Arabic calligraphy exhibition, the guide asks for a short comment. What do you say?",
+        10: "You join an interfaith and intercultural student discussion. What is the most appropriate contribution?",
+        11: "Your classmate is celebrating Eid al-Fitr after Ramadan. Which greeting is most respectful?",
+        12: "You visit a mosque with your class to learn about Islamic architecture. What is the best behavior?",
+        13: "An Arab friend invites you to a family gathering, but you are busy that day. What is the best reply?",
+        14: "In class, your teacher explains an Arabic proverb about patience. How do you respond in a useful way?",
+        15: "You are in a project team with Arab and non-Arab students. What behavior is most appropriate?"
+      };
+      const n = stageNumber(stage);
+      if (n && manual[n]) return manual[n];
+
+      const pattern = /أنت في موقف حول (.+) ضمن نشاط طلابي في (.+)\. ما الاختيار الأنسب ثقافيًا ولغويًا؟/;
+      const match = stage.story.match(pattern);
+      if (match) {
+        const themeMap = {
+          "تحية الجيران": "greeting neighbors",
+          "زيارة مكتبة عربية": "visiting an Arabic library",
+          "تذوق أطباق شعبية": "trying traditional dishes",
+          "حوار دراسي": "an academic discussion",
+          "آداب المجلس": "etiquette in a social gathering",
+          "التعامل مع كبار السن": "interacting with elders",
+          "نشاط تطوعي": "a volunteer activity",
+          "زيارة متحف": "visiting a museum",
+          "تبادل الهدايا": "exchanging gifts",
+          "مناقشة كتاب": "discussing a book",
+          "الاستعداد لمناسبة": "preparing for an occasion",
+          "سوق الحي": "the neighborhood market",
+          "جلسة قهوة": "a coffee gathering",
+          "أمسية موسيقية": "a music evening",
+          "تعاون جامعي": "university collaboration",
+          "تعلم مفردات جديدة": "learning new vocabulary",
+          "نقاش تاريخي": "a historical discussion",
+          "رحلة مدرسية": "a school trip",
+          "مبادرة شبابية": "a youth initiative",
+          "تنسيق فعالية": "organizing an event",
+          "إدارة اختلاف": "managing disagreement",
+          "تقدير التنوع": "valuing diversity",
+          "الكتابة بالعربية": "writing in Arabic",
+          "استخدام الأمثال": "using proverbs"
+        };
+        const cityMap = {
+          "ديربورن": "Dearborn",
+          "شيكاغو": "Chicago",
+          "هيوستن": "Houston",
+          "نيويورك": "New York",
+          "لوس أنجلوس": "Los Angeles",
+          "فيلادلفيا": "Philadelphia",
+          "سان دييغو": "San Diego",
+          "دالاس": "Dallas",
+          "أتلانتا": "Atlanta",
+          "فينيكس": "Phoenix"
+        };
+        const themeAr = match[1];
+        const cityAr = match[2];
+        const themeEn = themeMap[themeAr] || "a cultural topic";
+        const cityEn = cityMap[cityAr] || cityAr;
+        return `You are in a scenario about ${themeEn} during a student activity in ${cityEn}. Which response is most appropriate culturally and linguistically?`;
+      }
+
+      return "Read the scenario and choose the most culturally appropriate response.";
+    }
+
+    stages.forEach((stage) => {
+      if (!stage.category) stage.category = classifyStage(stage);
+      if (!stage.storyEn) stage.storyEn = translateStory(stage);
+    });
+
+    const MIN_CATEGORY_QUIZZES = 25;
+
+    function countCategories() {
+      return stages.reduce((acc, stage) => {
+        acc[stage.category] = (acc[stage.category] || 0) + 1;
+        return acc;
+      }, {});
+    }
+
+    function balanceCategories(minPerCategory) {
+      const counts = countCategories();
+      const categories = Object.keys(counts);
+
+      const reassignableIndexes = stages
+        .map((stage, i) => ({ i, n: stageNumber(stage) }))
+        .filter((x) => x.n && x.n >= 16)
+        .map((x) => x.i);
+
+      const findDonorCategory = () => {
+        return categories
+          .filter((name) => counts[name] > minPerCategory)
+          .sort((a, b) => counts[b] - counts[a])[0];
+      };
+
+      categories.forEach((target) => {
+        while (counts[target] < minPerCategory) {
+          const donor = findDonorCategory();
+          if (!donor || donor === target) break;
+
+          const idx = [...reassignableIndexes].reverse().find((stageIndex) => stages[stageIndex].category === donor);
+          if (idx === undefined) break;
+
+          stages[idx].category = target;
+          counts[donor] -= 1;
+          counts[target] += 1;
+        }
+      });
+    }
+
+    balanceCategories(MIN_CATEGORY_QUIZZES);
+
+    const categoryCounts = countCategories();
+
+    const categoryFirstIndex = stages.reduce((acc, stage, i) => {
+      if (acc[stage.category] === undefined) acc[stage.category] = i;
+      return acc;
+    }, {});
+
+    function jumpToCategory(categoryName) {
+      const targetIndex = categoryFirstIndex[categoryName];
+      if (targetIndex === undefined) return;
+      state.index = targetIndex;
+      render();
+      feedback.className = "feedback ok";
+      feedback.textContent = `تم الانتقال إلى تصنيف: ${categoryName}`;
+      nextBtn.disabled = true;
+    }
+
+    function renderCategoryLinks() {
+      categoriesValue.innerHTML = "";
+      Object.entries(categoryCounts).forEach(([name, count]) => {
+        const btn = document.createElement("button");
+        btn.className = "category-link";
+        btn.type = "button";
+        btn.textContent = `${name}: ${count}`;
+        btn.addEventListener("click", () => jumpToCategory(name));
+        categoriesValue.appendChild(btn);
+      });
+    }
+    renderCategoryLinks();
+
+    function renderCategoryTicker() {
+      const text = Object.entries(categoryCounts)
+        .map(([name, count]) => `${name}: ${count}`)
+        .join("  |  ");
+      [tickerTrackTop, tickerTrackBottom].forEach((track) => {
+        track.innerHTML = "";
+        const spanA = document.createElement("span");
+        spanA.className = "ticker-item";
+        spanA.textContent = text;
+        const spanB = document.createElement("span");
+        spanB.className = "ticker-item";
+        spanB.textContent = text;
+        track.appendChild(spanA);
+        track.appendChild(spanB);
+      });
+    }
+    renderCategoryTicker();
+
+    function badgeText() {
+      const total = stages.length;
+      if (state.correct >= total * 0.8) return "شارة ذهبية: خبير ثقافي عربي.";
+      if (state.correct >= total * 0.6) return "شارة فضية: متفاعل ثقافي ممتاز.";
+      if (state.correct >= total * 0.3) return "شارة برونزية: بداية قوية.";
+      return "ابدأ اللعب لتحصل على شارة ثقافية.";
+    }
+
+    function render() {
+      const stage = stages[state.index];
+      stageTitle.textContent = stage.title;
+      stageCategory.textContent = `التصنيف: ${stage.category}`;
+      stageStory.textContent = stage.story;
+      stageStoryEn.textContent = stage.storyEn;
+      questionCard.classList.remove("flipped");
+      choicesBox.innerHTML = "";
+      stage.choices.forEach((text, i) => {
+        const btn = document.createElement("button");
+        btn.className = "choice";
+        btn.textContent = text;
+        btn.addEventListener("click", () => selectChoice(i));
+        choicesBox.appendChild(btn);
+      });
+      feedback.className = "feedback";
+      feedback.textContent = "";
+      stepValue.textContent = `${state.index + 1} / ${stages.length}`;
+      scoreValue.textContent = String(state.score);
+      correctValue.textContent = String(state.correct);
+      categoryValue.textContent = stage.category;
+      progressFill.style.width = `${((state.index) / stages.length) * 100}%`;
+      badgeBox.textContent = badgeText();
+      state.locked = false;
+      nextBtn.disabled = true;
+    }
+
+    function selectChoice(i) {
+      if (state.locked) return;
+      const stage = stages[state.index];
+      state.locked = true;
+      nextBtn.disabled = false;
+
+      if (i === stage.correct) {
+        state.score += 20;
+        state.correct += 1;
+        feedback.className = "feedback ok";
+        feedback.textContent = `إجابة صحيحة. ${stage.explain}`;
+      } else {
+        feedback.className = "feedback bad";
+        feedback.textContent = `إجابة غير صحيحة. ${stage.explain}`;
+      }
+
+      scoreValue.textContent = String(state.score);
+      correctValue.textContent = String(state.correct);
+      badgeBox.textContent = badgeText();
+      progressFill.style.width = `${((state.index + 1) / stages.length) * 100}%`;
+    }
+
+    function nextStage() {
+      if (!state.locked) return;
+      if (state.index < stages.length - 1) {
+        state.index += 1;
+        render();
+      } else {
+        const maxScore = stages.length * 20;
+        feedback.className = "feedback ok";
+        feedback.textContent = `انتهت الرحلة. نتيجتك ${state.score} من ${maxScore}. ${badgeText()}`;
+        nextBtn.disabled = true;
+      }
+    }
+
+    function restart() {
+      state.index = 0;
+      state.score = 0;
+      state.correct = 0;
+      render();
+    }
+
+    nextBtn.addEventListener("click", nextStage);
+    restartBtn.addEventListener("click", restart);
+    questionCard.addEventListener("click", () => {
+      questionCard.classList.toggle("flipped");
+    });
+    applyTheme(themeIndex);
+    setInterval(() => {
+      themeIndex = (themeIndex + 1) % colorThemes.length;
+      applyTheme(themeIndex);
+    }, 5000);
+    render();
+  </script>
+</body>
+</html>
